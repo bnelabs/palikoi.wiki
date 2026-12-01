@@ -6,6 +6,8 @@ Mantlume connects map context, experimental inputs and reproducible simulations 
 | --- | --- |
 | [Quick Start](https://github.com/bnelabs/mantlume/wiki/Quick-Start) | Open the app, inspect a coordinate, and import a sample |
 | [Data](https://github.com/bnelabs/mantlume/wiki/Data) | Check what is bundled, where it came from and how to expand the atlas |
+| [Offline Atlas Packs](https://github.com/bnelabs/mantlume/wiki/Atlas-Packs) | Install and inspect Earth, Moon and Mars geological source layers |
+| [Coverage Goals](https://github.com/bnelabs/mantlume/wiki/Coverage-Goals) | Track the remaining data products and their acceptance checks |
 | [Methods](https://github.com/bnelabs/mantlume/wiki/Methods) | Read the reaction equations, model domain and validation results |
 | [Research Workflows](https://github.com/bnelabs/mantlume/wiki/Research-Workflows) | Design comparative, field and planetary studies |
 | [Agent Integration](https://github.com/bnelabs/mantlume/wiki/Agent-Integration) | Connect the CLI and compatible MCP clients |
