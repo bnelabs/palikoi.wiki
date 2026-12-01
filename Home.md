@@ -1,11 +1,13 @@
 # Mantlume wiki
 
-Mantlume is an offline geochemistry and planetary atlas workbench.
+Mantlume connects map context, experimental inputs and reproducible simulations in a native Rust workbench. This wiki documents the current alpha and the evidence needed to extend it.
 
-- [Quick start](https://github.com/bnelabs/mantlume/blob/main/docs/wiki/Quick-Start.md)
-- [Data inventory](https://github.com/bnelabs/mantlume/blob/main/docs/wiki/Data.md)
-- [Methods and validation](https://github.com/bnelabs/mantlume/blob/main/docs/wiki/Methods.md)
-- [Research workflows](https://github.com/bnelabs/mantlume/blob/main/docs/wiki/Research-Workflows.md)
-- [Agent integration](https://github.com/bnelabs/mantlume/blob/main/docs/wiki/Agent-Integration.md)
-- [Output formats](https://github.com/bnelabs/mantlume/blob/main/docs/wiki/Exports.md)
-- [Roadmap](https://github.com/bnelabs/mantlume/blob/main/ROADMAP.md)
+| Page | Use it to |
+| --- | --- |
+| [Quick Start](https://github.com/bnelabs/mantlume/wiki/Quick-Start) | Open the app, inspect a coordinate, and import a sample |
+| [Data](https://github.com/bnelabs/mantlume/wiki/Data) | Check what is bundled, where it came from and how to expand the atlas |
+| [Methods](https://github.com/bnelabs/mantlume/wiki/Methods) | Read the reaction equations, model domain and validation results |
+| [Research Workflows](https://github.com/bnelabs/mantlume/wiki/Research-Workflows) | Design comparative, field and planetary studies |
+| [Agent Integration](https://github.com/bnelabs/mantlume/wiki/Agent-Integration) | Connect the CLI and compatible MCP clients |
+| [Exports](https://github.com/bnelabs/mantlume/wiki/Exports) | Choose file formats and replay a run |
+| [Roadmap](https://github.com/bnelabs/mantlume/blob/main/ROADMAP.md) | Follow versioned implementation and validation milestones |
