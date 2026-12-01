@@ -13,6 +13,8 @@ To add publisher geology, import an extracted atlas-pack folder or its manifest.
 
 Use **Simulation → Compare scenarios** or press **C** in the Simulation workspace. Edit and run several cases, carry your current calcite water measurements into the comparison, or choose a built-in example. The same requests work in the CLI and through a connected MCP harness. [Scenario experiments](https://github.com/bnelabs/mantlume/wiki/Scenario-Experiments)
 
+Choose **Metamorphic pressure–temperature path** and run the Glen Roy example. Read the numbered path on the diagram and compare the stable phases at each waypoint. **Show site in Atlas** centers the globe on the field locality and attaches the run inputs to that point for the session. [Glen Roy inputs and interpretation](https://github.com/bnelabs/mantlume/wiki/Scenario-Experiments#formation-bound-metamorphic-path)
+
 ## Bring your own data
 
 Use **Import** with a UTF-8 CSV. A named point requires `name`, `latitude` and `longitude`. The optional `source` records the laboratory, field notebook or persistent identifier. For calcite calculations include `ph`, `calcium_molkg` and `carbon_molkg` together. Calcium and carbon mean total dissolved calcium and total dissolved inorganic carbon in mol/kg water. Leave all three empty for a location-only row.
