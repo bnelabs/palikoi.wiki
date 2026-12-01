@@ -11,7 +11,7 @@ Use **1**, **2**, **3** and **4** to switch workspaces. **F** opens place search
 
 To add publisher geology, import an extracted atlas-pack folder or its manifest. Use **Offline layers** to select source layers and click the map for exact source records. [Pack downloads and loading](https://github.com/bnelabs/mantlume/wiki/Atlas-Packs)
 
-Use **Simulation → Compare scenarios** to edit and run several cases in one experiment. Carry your current water measurements into the comparison, or start with the built-in example. The same requests work in the CLI and through a connected MCP harness. [Scenario experiments](https://github.com/bnelabs/mantlume/wiki/Scenario-Experiments)
+Use **Simulation → Compare scenarios** or press **C** in the Simulation workspace. Edit and run several cases, carry your current calcite water measurements into the comparison, or choose a built-in example. The same requests work in the CLI and through a connected MCP harness. [Scenario experiments](https://github.com/bnelabs/mantlume/wiki/Scenario-Experiments)
 
 ## Bring your own data
 
