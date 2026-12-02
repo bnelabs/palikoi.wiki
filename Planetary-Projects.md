@@ -1,5 +1,21 @@
 # Apollo 15 and Curiosity projects
 
+## Jezero and Nili Planum
+
+The Jezero pack preserves 1,304 map-unit polygons, 2,496 contacts, 382 linear features and 285 surface features from Sun and Stack's USGS Scientific Investigations Map 3464 at 1:75,000. Each layer retains its original attributes. The recipe converts the original Mars 2000 transverse Mercator features directly to east-positive longitude and latitude. Use **Manage layers** to view the geometry over the orbiter mosaic. The GIS readme reports offsets of about 100–200 m relative to imagery controlled for Mars 2020. [USGS map, GIS archive and readme](https://pubs.usgs.gov/sim/3464/)
+
+Extract `Nili.gdb` from the published `sim3464_database.zip` into the source directory. The archive was last modified 2020-12-03 and is 349,336,873 bytes. Run the GIS preparation tool and verify the new folder before installing it through **Browse atlas packs → Jezero and Nili Planum**.
+
+```sh
+python tools/prepare_atlas.py SOURCE_DIR OUTPUT_DIR tools/recipes/mars-jezero-nili-75k.json
+palikoi atlas verify OUTPUT_DIR --preset mars-jezero-nili-75k
+palikoi atlas inspect OUTPUT_DIR 18.4447 77.4508
+```
+
+**Explore planetary imagery → Mars · Jezero · Perseverance** opens a close view in the 25 cm HiRISE orthomosaic. The geology and the image retain their distinct registrations. **Explore planetary imagery** also opens the 50 cm lunar mosaics around Apollo 15 and 17. [Planetary imagery sources](Data#planetary-site-imagery)
+
+## Offline Apollo and Curiosity workflows
+
 Extract the two version 1.0.0 regional packs, register them under **Offline layers**, and use **Import** to open either saved project. Palikoi rechecks the mapped unit and assay, samples the pinned elevation layer at the stated position, and repeats the simulation. The native window centers on the assay. The **Open linked simulation** control gives access to the calculation inputs. [Palikoi 0.2.1 downloads](https://github.com/bnelabs/palikoi/releases/tag/v0.2.1)
 
 | Project | Geological context | Elevation at the assay map location | Chemistry |
@@ -13,7 +29,7 @@ The pack includes the 176 original polygons in the digital USGS landing-site pla
 
 The quantitative terrain uses all `2984 × 10673` cells in PDS product `NAC_DTM_APOLLO15_2_E260N0036` v1.9. The centers, 5 m native sampling and missing cells are preserved. It is a lunar equirectangular product with a 26° standard parallel and a 180° central meridian. The stored samples use 0.0625 m increments, with up to 0.03125 m of encoding error. The map and topography each have their own coverage. This pack covers the landing site and one camera-derived strip of surrounding terrain. [PDS IMG and label](https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_APOLLO15_2_E260N0036)
 
-The replay uses the measured 15555 bulk and coefficients for clinopyroxene and pigeonite from lunar analogue experiment CHV-E282. The two pyroxene weights are the reported 34.2 and 17.8 relative modes divided by their sum. At a prescribed melt fraction of 0.10, an independent decimal evaluation gives 10.3163470943 ppm Yb in equilibrium batch melt and 12.3860934886 ppm in aggregate fractional melt. Each Yb result agrees within 7 × 10⁻¹⁵ ppm. The model explores what the selected coefficients would do to the measured rock chemistry with prescribed modes, water-independent coefficients and melt fraction. [Lunar experimental data, Tables 2 and 4](https://doi.org/10.1007/s00410-024-02118-z) · [Trace redistribution methods](https://github.com/bnelabs/palikoi/wiki/Methods)
+The replay uses the measured 15555 bulk and coefficients for clinopyroxene and pigeonite from lunar analogue experiment CHV-E282. The two pyroxene weights are the reported 34.2 and 17.8 relative modes divided by their sum. At a prescribed melt fraction of 0.10, an independent decimal evaluation gives 10.3163470943 ppm Yb in equilibrium batch melt and 12.3860934886 ppm in aggregate fractional melt. Each Yb result agrees within 7 × 10⁻¹⁵ ppm. The model explores what the selected coefficients would do to the measured rock chemistry with prescribed modes, water-independent coefficients and melt fraction. [Lunar experimental data, Tables 2 and 4](https://doi.org/10.1007/s00410-024-02118-z) · [Trace redistribution methods](Methods)
 
 ## Mars
 

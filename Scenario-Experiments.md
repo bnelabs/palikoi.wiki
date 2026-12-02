@@ -2,7 +2,7 @@
 
 Open **Simulation → Compare scenarios** in Palikoi. Choose buffered calcite, sulfate mineral equilibrium, Apollo trace-element petrology, a metamorphic pressure–temperature path or the published Glen Roy reference grid. Start with a built-in example, reuse your current calcite water inputs, or open an experiment JSON file. Edit and run cases in the app, then save the full JSON report.
 
-The same computation is available with the CLI and local MCP. An AI harness can build case lists, inspect installed layers, submit comparisons, and explain changed outcomes. The solver, data lookup and file-based workflow run offline. See the provider's terms for how an online harness handles data sent to it. [Harness setup](https://github.com/bnelabs/palikoi/wiki/Agent-Integration)
+The same computation is available with the CLI and local MCP. An AI harness can build case lists, inspect installed layers, submit comparisons, and explain changed outcomes. The solver, data lookup and file-based workflow run offline. See the provider's terms for how an online harness handles data sent to it. [Harness setup](Agent-Integration)
 
 ## Buffered calcite
 
@@ -38,7 +38,7 @@ The initial parcel depth is surface elevation minus parcel elevation. The hypoth
 
 ## Scientific domain
 
-The calcite experiment covers buffered water and calcite at 5–60 °C, with a depth domain of 0–100 m for the geothermal input. The hydrostatic pressure estimate is included with the scenario. Thermodynamic coefficients use the 0.101325 MPa reference. The export includes every time frame, seven aqueous species, calcium and carbon balance residuals and linked source observations. [Methods and benchmark](https://github.com/bnelabs/palikoi/wiki/Methods)
+The calcite experiment covers buffered water and calcite at 5–60 °C, with a depth domain of 0–100 m for the geothermal input. The hydrostatic pressure estimate is included with the scenario. Thermodynamic coefficients use the 0.101325 MPa reference. The export includes every time frame, seven aqueous species, calcium and carbon balance residuals and linked source observations. [Methods and benchmark](Methods)
 
 ## Sulfate waters and minerals
 
@@ -48,7 +48,7 @@ palikoi experiment examples/sulfate-mixing.json sulfate-results.json
 
 Use one measured or assumed water, or provide two endmembers and `fraction_b`, the second endmember's fraction of the water mass. Each water supplies `calcium_molkg`, `barium_molkg`, `strontium_molkg` and `sulfate_molkg` with a source string. Each case supplies temperature, `ph` and `ionic_strength_molkg`. Specify `solids_molkg` when initially present minerals can dissolve and `equilibrate` to select permitted phases. All four minerals can equilibrate by default. The solver reports species, phase inventories, saturation indices and elemental closure.
 
-The example uses synthetic water. For the 50:50 mix it places 3.272 mmol/kg into gypsum at 15 °C and 3.187 mmol/kg into anhydrite at 58 °C. Barite and celestite compete for the same sulfate pool. This is a fixed-pH, fixed-ionic-strength equilibrium calculation for 5–60 °C and ionic strength up to 0.1 mol/kg water. [Aqueous and mineral equations](https://github.com/bnelabs/palikoi/wiki/Methods)
+The example uses synthetic water. For the 50:50 mix it places 3.272 mmol/kg into gypsum at 15 °C and 3.187 mmol/kg into anhydrite at 58 °C. Barite and celestite compete for the same sulfate pool. This is a fixed-pH, fixed-ionic-strength equilibrium calculation for 5–60 °C and ionic strength up to 0.1 mol/kg water. [Aqueous and mineral equations](Methods)
 
 ## Igneous trace elements
 
@@ -58,7 +58,7 @@ palikoi experiment examples/apollo-15555-trace.json trace-results.json
 
 The example starts from ten trace concentrations for Apollo 15 sample 15555, from the first Ryder and Schuraytz INAA column in the NASA Lunar Sample Compendium Table 1c. The mineral–melt coefficients and reported errors use five records from Haupt et al. Table 4. The record IDs, experimental temperature, pressure and oxygen fugacity travel with the input. The selection and JSON formatting adapt the published laboratory table under CC BY 4.0. [NASA sample record](https://curator.jsc.nasa.gov/lunar/lsc/15555.pdf) · [Ryder and Schuraytz](https://doi.org/10.1029/2000JE001368) · [Haupt et al.](https://doi.org/10.1007/s00410-024-02118-z) · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
-Choose `batch-melting`, `fractional-melting` or `rayleigh-crystallization`. `melt_fraction` is the aggregate extracted mass fraction for the melting cases, and the liquid mass fraction that remains for crystallization. For every case, `modes` selects mineral/melt coefficient records and solid mass fractions that sum to one. Supply a coefficient for each modeled element in each selected mineral. The CHV-E282 example uses the reported clinopyroxene and pigeonite proportions normalized over those two phases. The output contains melt and solid compositions, inventories, and sensitivity to the reported coefficient errors. This is a fixed-mode comparison around a measured bulk composition. The broader Apollo sample and lab experiments can support more detailed models once phase stability and path-dependent calibration are available. [Trace-model equations](https://github.com/bnelabs/palikoi/wiki/Methods)
+Choose `batch-melting`, `fractional-melting` or `rayleigh-crystallization`. `melt_fraction` is the aggregate extracted mass fraction for the melting cases, and the liquid mass fraction that remains for crystallization. For every case, `modes` selects mineral/melt coefficient records and solid mass fractions that sum to one. Supply a coefficient for each modeled element in each selected mineral. The CHV-E282 example uses the reported clinopyroxene and pigeonite proportions normalized over those two phases. The output contains melt and solid compositions, inventories, and sensitivity to the reported coefficient errors. This is a fixed-mode comparison around a measured bulk composition. The broader Apollo sample and lab experiments can support more detailed models once phase stability and path-dependent calibration are available. [Trace-model equations](Methods)
 
 ## Formation-bound metamorphic path
 
@@ -78,7 +78,7 @@ The built-in Scotland case identifies Leven Schist Formation at a published Glen
 | `evidence` | Optional pinned map layers, including mapped faults and structures, for reviewing the chosen path. |
 | `steps_per_segment` | Optional integer 4–64, default 24. Denser output narrows resolved switch brackets. |
 
-At the example's initial waypoint the stable phase is andalusite. Burial to 24 km increases pressure to 0.647 GPa with a temperature of about 496 °C, favoring kyanite. Continued heating at the same depth reaches about 675 °C and favors sillimanite. The exhumed and cooled end of the path returns to andalusite in equilibrium. The depths, times, geotherm and density characterize an illustrative path. The result describes a closed Al₂SiO₅ mineral pool in the schist. A natural rock can retain minerals from earlier conditions and exchange Al and Si with other phases. [Equations, domain and lab comparisons](https://github.com/bnelabs/palikoi/wiki/Methods#formation-bound-metamorphic-path)
+At the example's initial waypoint the stable phase is andalusite. Burial to 24 km increases pressure to 0.647 GPa with a temperature of about 496 °C, favoring kyanite. Continued heating at the same depth reaches about 675 °C and favors sillimanite. The exhumed and cooled end of the path returns to andalusite in equilibrium. The depths, times, geotherm and density characterize an illustrative path. The result describes a closed Al₂SiO₅ mineral pool in the schist. A natural rock can retain minerals from earlier conditions and exchange Al and Si with other phases. [Equations, domain and lab comparisons](Methods#formation-bound-metamorphic-path)
 
 ## Glen Roy whole-rock assemblages
 
@@ -90,7 +90,7 @@ palikoi experiment examples/glen-roy-whole-rock-path.json glen-roy-assemblages.j
 
 This path reuses the Leven Schist Formation and the illustrative burial and exhumation history. Its bulk chemistry is the published regional mean for Glen Roy metapelite. The report preserves the original oxide values, the normalized modeled bulk and the observed UGR0 and UGR1 mineral modes. The chart and `phases` fields show the modeled minerals together, with weight percentages and oxide contributions. The Glasgow observations are thin-section volume percentages recorded separately from the calculations. [Durham XRF study](https://doi.org/10.1144/gsjgs.139.1.0071) · [Glasgow mineral modes](https://doi.org/10.1111/jmg.12467)
 
-Edit the burial depths, timing, density and thermal parameters or supply a temperature at each waypoint. The equilibrium grid covers 0.20–1.00 GPa and 420–720 °C. `bulk_reference` pins the measured composition and the H₂O and iron assumptions used to prepare that grid. Every frame carries a reference state, a mass-balanced interpolation or a phase-boundary bracket. A boundary frame returns the neighboring assemblages and their respective phase amounts. The chart leaves these intervals blank. [Equilibrium method and scope](https://github.com/bnelabs/palikoi/wiki/Methods#glen-roy-whole-rock-equilibria)
+Edit the burial depths, timing, density and thermal parameters or supply a temperature at each waypoint. The equilibrium grid covers 0.20–1.00 GPa and 420–720 °C. `bulk_reference` pins the measured composition and the H₂O and iron assumptions used to prepare that grid. Every frame carries a reference state, a mass-balanced interpolation or a phase-boundary bracket. A boundary frame returns the neighboring assemblages and their respective phase amounts. The chart leaves these intervals blank. [Equilibrium method and scope](Methods#glen-roy-whole-rock-equilibria)
 
 ## Calculate equilibrium for your own whole-rock assay
 
@@ -113,7 +113,7 @@ palikoi whole-rock examples/metapelite-assay.csv examples/metapelite-path.json c
 
 The CSV needs `sample_id` and `source`. Use the same oxide keys as the JSON and prefix excluded columns with `exclude_` (for example `exclude_P2O5`). Optional `h2o_g_per_100g_dry`, `fe3_fraction` and `conditions_source` can supply the model conditions directly. A supplied `latitude` and `longitude` pair replaces the example location. The provided CSV uses the published worldwide median pelite, a ferric fraction of 0.23 from the speciated subset, and an assumed 3 g of retained water per 100 g dry. [Example CSV](https://github.com/bnelabs/palikoi/blob/main/examples/metapelite-assay.csv) · [Published analyses](https://doi.org/10.1130/G50542.1)
 
-The present calibration targets metapelitic rocks at **0.20–1.00 GPa and 420–720 °C**. Every point is a separate closed-system equilibrium at the specified chemical inventory and P–T. A phase appearance along the sampled path brackets a change between frames. Refine the sampling to investigate the bracket. Each report includes the modeled bulk and numerical diagnostics for interpretation. [Whole-rock method and validation](https://github.com/bnelabs/palikoi/wiki/Methods#user-supplied-whole-rock-equilibrium)
+The present calibration targets metapelitic rocks at **0.20–1.00 GPa and 420–720 °C**. Every point is a separate closed-system equilibrium at the specified chemical inventory and P–T. A phase appearance along the sampled path brackets a change between frames. Refine the sampling to investigate the bracket. Each report includes the modeled bulk and numerical diagnostics for interpretation. [Whole-rock method and validation](Methods#user-supplied-whole-rock-equilibrium)
 
 ### Inspect a pressure–temperature diagram
 
@@ -123,4 +123,4 @@ Choose **Phase diagram** after calculating a live whole-rock path. Select the or
 palikoi phase-diagram examples/whetstone-g2-made.json /tmp/whetstone-g2-diagram.json
 ```
 
-Choose **Simulation → Compare scenarios → Whetstone Lake G2 · local bulk** for this path in the app. [Diagram method](https://github.com/bnelabs/palikoi/wiki/Methods#sampled-pressuretemperature-diagrams) · [Field comparison](https://github.com/bnelabs/palikoi/wiki/Whetstone-Lake)
+Choose **Simulation → Compare scenarios → Whetstone Lake G2 · local bulk** for this path in the app. [Diagram method](Methods#sampled-pressuretemperature-diagrams) · [Field comparison](Whetstone-Lake)

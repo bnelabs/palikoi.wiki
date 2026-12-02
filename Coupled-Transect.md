@@ -1,6 +1,6 @@
 # Whetstone Lake burial and extraction
 
-Palikoi 0.5.0 follows G2 (field specimen JFW-26) through a modeled burial, residence and exhumation sequence. The offline project binds the measured assay and sampling location to the Flinton Group polygon `67580` (`2011_OGS_FID_020490`) from the Ontario Grenville pack. The native result shows phase mass fractions and final retained, fluid and melt masses. The project JSON carries all frames, phase chemistries, stepwise removals and source records. [Release and saved projects](https://github.com/bnelabs/palikoi/releases/tag/v0.5.0) · [Project format](https://github.com/bnelabs/palikoi/wiki/Projects)
+Palikoi 0.5.0 follows G2 (field specimen JFW-26) through a modeled burial, residence and exhumation sequence. The offline project binds the measured assay and sampling location to the Flinton Group polygon `67580` (`2011_OGS_FID_020490`) from the Ontario Grenville pack. The native result shows phase mass fractions and final retained, fluid and melt masses. The project JSON carries all frames, phase chemistries, stepwise removals and source records. [Release and saved projects](https://github.com/bnelabs/palikoi/releases/tag/v0.5.0) · [Project format](Projects)
 
 ## Field controls and scenario inputs
 
@@ -13,7 +13,7 @@ The approximately 148 m transect uses four documented layer 3 stations on the we
 | JFW-26 | 277807 / 4951720 | 44.68443 / −77.80380 |
 | JFW-24 | 277782 / 4951784 | 44.68500 / −77.80414 |
 
-The project uses JFW-26's Table B.4 dry whole-rock XRF and titration, which report 5.80 wt% FeO and 1.64 wt% Fe₂O₃. These give an initial ferric fraction of 0.20282 on a molar Fe basis. The model converts iron to FeO equivalent and a signed excess-oxygen component. It normalizes the included dry oxides and adds 4 g H₂O per 100 g modeled dry oxides as a scenario input. Analytical uncertainties and in-situ retained water are unreported for JFW-26. The assay retains the reported P₂O₅ and loss on ignition as separate fields. [Table B.4](https://hdl.handle.net/1880/114190) · [Oxide and phase-volume basis](https://github.com/bnelabs/palikoi/wiki/Methods#user-supplied-whole-rock-equilibrium)
+The project uses JFW-26's Table B.4 dry whole-rock XRF and titration, which report 5.80 wt% FeO and 1.64 wt% Fe₂O₃. These give an initial ferric fraction of 0.20282 on a molar Fe basis. The model converts iron to FeO equivalent and a signed excess-oxygen component. It normalizes the included dry oxides and adds 4 g H₂O per 100 g modeled dry oxides as a scenario input. Analytical uncertainties and in-situ retained water are unreported for JFW-26. The assay retains the reported P₂O₅ and loss on ignition as separate fields. [Table B.4](https://hdl.handle.net/1880/114190) · [Oxide and phase-volume basis](Methods#user-supplied-whole-rock-equilibrium)
 
 Forshaw and Pattison chose 0.75 GPa and 620 °C for comparison of G2's measured mineralogy and calibrated both of their G2 bulks to 0.05 ferric Fe. The burial experiment retains the measured iron basis. The 1061 Ma and 1006 Ma endpoints use the regional titanite dates and hornblende cooling ages summarized by the authors. The depth knots and intervening ages are prescribed scenario values. The sample-specific depth–time history, basal temperature and permeability are unreported. The starting depth is 22 km. The parcel buries to 28.4 km over 20 Myr, resides there for 12 Myr, and exhumes to 21.6 km by 55 Myr. The model covers the metamorphic segment through early exhumation. [G2 comparison conditions and regional setting](https://doi.org/10.1093/petrology/egad071) · [Regional geochronology](https://doi.org/10.1007/BF00307862) · [Hornblende cooling ages](https://doi.org/10.1007/BF00310739)
 
@@ -23,7 +23,7 @@ Forshaw and Pattison chose 0.75 GPa and 620 °C for comparison of G2's measured 
 
 `column-backward-euler-upwind/v1` advances `C(∂T/∂t + v ∂T/∂z) = k ∂²T/∂z² + A(z)`, where `C` is volumetric heat capacity, `k` is conductivity, and `v` is the interval's prescribed parcel velocity applied throughout the vertical column, positive downward. The initial profile is the steady conductive solution with the stated heat source and fixed boundaries. The solver uses centered diffusion, upwind advection and backward Euler time steps, and linearly samples the column at the parcel depth. The one-dimensional model has fixed layer geometry. It neglects lateral heat flow, latent heat and heat carried away by extracted phases. [Regional metamorphic heat transport](https://doi.org/10.1093/petrology/25.4.894)
 
-Each frame minimizes Gibbs energy on the retained rock at the calculated P–T, within the existing 0.20–1.00 GPa and 420–720 °C metapelite domain. For a phase with escape coefficient `r` the removed fraction of its mass is `1 − exp(−r Δt)`. Rates are 0.045 Myr⁻¹ for free H₂O and 0.18 Myr⁻¹ for silicate liquid. These rates parameterize drainage. The ledger subtracts each phase's removed components, including melt-borne H₂O and iron's excess-oxygen basis component. The next equilibrium normalizes the remaining masses for the solve. The ledger uses kg per initial kg of modeled wet bulk, and phase modes are relative to the wet parcel mass before removal. [Equilibrium calibration and phases](https://github.com/bnelabs/palikoi/wiki/Methods#user-supplied-whole-rock-equilibrium)
+Each frame minimizes Gibbs energy on the retained rock at the calculated P–T, within the existing 0.20–1.00 GPa and 420–720 °C metapelite domain. For a phase with escape coefficient `r` the removed fraction of its mass is `1 − exp(−r Δt)`. Rates are 0.045 Myr⁻¹ for free H₂O and 0.18 Myr⁻¹ for silicate liquid. These rates parameterize drainage. The ledger subtracts each phase's removed components, including melt-borne H₂O and iron's excess-oxygen basis component. The next equilibrium normalizes the remaining masses for the solve. The ledger uses kg per initial kg of modeled wet bulk, and phase modes are relative to the wet parcel mass before removal. [Equilibrium calibration and phases](Methods#user-supplied-whole-rock-equilibrium)
 
 ## Results
 
@@ -32,7 +32,7 @@ Each frame minimizes Gibbs energy on the retained rock at the calculated P–T, 
 | Reference | 620.515 | 0.73423 | 978.943 | 21.057 | 0 |
 | Warmer basal boundary | 713.571 | 0.73423 | 921.321 | 21.053 | 57.625 |
 
-Both projects reach maximum overburden of 0.75815 GPa at 20 Myr and peak temperature at 35 Myr, during decompression. The reference changes from a chlorite-, epidote- and mica-bearing assemblage to a biotite–staurolite assemblage before chlorite returns during cooling. At the thermal peak it yields 4.98 solid vol% staurolite and 33.00 solid vol% plagioclase. JFW-26's published modes are 26.20 ± 3 and 22.80 ± 3 vol%, respectively. Garnet is observed and absent in the peak-temperature frame. The thermal scenario matches the approximate G2 comparison conditions with substantial phase-mode discrepancies. [Measured modes and closed-path comparisons](https://github.com/bnelabs/palikoi/wiki/Whetstone-Lake) · [Study Fig. 12 and G2 discussion](https://doi.org/10.1093/petrology/egad071)
+Both projects reach maximum overburden of 0.75815 GPa at 20 Myr and peak temperature at 35 Myr, during decompression. The reference changes from a chlorite-, epidote- and mica-bearing assemblage to a biotite–staurolite assemblage before chlorite returns during cooling. At the thermal peak it yields 4.98 solid vol% staurolite and 33.00 solid vol% plagioclase. JFW-26's published modes are 26.20 ± 3 and 22.80 ± 3 vol%, respectively. Garnet is observed and absent in the peak-temperature frame. The thermal scenario matches the approximate G2 comparison conditions with substantial phase-mode discrepancies. [Measured modes and closed-path comparisons](Whetstone-Lake) · [Study Fig. 12 and G2 discussion](https://doi.org/10.1093/petrology/egad071)
 
 The warmer scenario raises the basal boundary to 1180 °C with the same chemistry, depths and rates. It first resolves melt at 30 Myr and reaches 7.08 wt% melt before extraction at 32 Myr. This verifies the changing component inventory with both removal streams active. It is a thermal sensitivity case for the measured bulk. [Machine-readable verification](https://github.com/bnelabs/palikoi/releases/download/v0.5.0/coupled-verification.json)
 
@@ -46,7 +46,7 @@ The results compare numerical solutions and audit the model's mass bookkeeping. 
 
 ## Offline replay
 
-Install the Ontario Grenville pack and choose **Simulation → Compare scenarios → Whetstone Lake burial and extraction**. Use **Import** to replay either downloaded project. To generate a project from the source setup, run the following from the repository root with the pack extracted locally. [Pack installation](https://github.com/bnelabs/palikoi/wiki/Atlas-Packs)
+Install the Ontario Grenville pack and choose **Simulation → Compare scenarios → Whetstone Lake burial and extraction**. Use **Import** to replay either downloaded project. To generate a project from the source setup, run the following from the repository root with the pack extracted locally. [Pack installation](Atlas-Packs)
 
 ```sh
 build_dir=$(mktemp -d "${TMPDIR:-/tmp}/mantlume-transect-build.XXXXXX")
@@ -55,7 +55,7 @@ export CARGO_TARGET_DIR="$build_dir"
 export PALIKOI_ATLAS_PACKS=/path/to/earth-ontario-grenville
 cargo test --locked --offline -- --nocapture > "$report_dir/cargo-tests.log"
 cargo build --release --locked --offline
-mantlume="$build_dir/release/mantlume"
+mantlume="$build_dir/release/palikoi"
 "$mantlume" project save examples/whetstone-g2-coupled-setup.json "$report_dir/whetstone-g2-project.json"
 "$mantlume" project open "$report_dir/whetstone-g2-project.json" "$report_dir/replay.json"
 python3 tools/validate_coupled_transect.py "$mantlume" "$PALIKOI_ATLAS_PACKS" "$report_dir" "$report_dir/cargo-tests.log"
