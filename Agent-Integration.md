@@ -46,15 +46,15 @@ Palikoi provides a local MCP server over stdio. The server reads newline-delimit
 
 The server responds to MCP initialization, notifications and tool calls. Current releases negotiate protocol versions 2025-03-26, 2025-06-18 and 2025-11-25 for the implemented subset. [MCP stdio transport](https://modelcontextprotocol.io/specification/2025-11-25/basic/transports)
 
-The pack tools use the same saved configuration as the app, or the paths explicitly provided in `PALIKOI_ATLAS_PACKS`. Restart the server after changing those paths. The plate and subsurface tools require the installed pack ID and version. Paper evidence requires the packs named by the saved project. [Offline Atlas Packs](Atlas-Packs) · [Plate reconstruction](Plate-Reconstruction) · [Paper evidence](Research-Papers)
+The pack tools use the same saved configuration as the app, or the paths explicitly provided in `PALIKOI_ATLAS_PACKS`. Restart the server after changing those paths. The plate and subsurface tools require the installed pack ID and version. Paper evidence requires the packs named by the saved project. [Offline Atlas Packs](Atlas-Packs.md) · [Plate reconstruction](Plate-Reconstruction.md) · [Paper evidence](Research-Papers.md)
 
-For AI-assisted modelling, ask the harness to retrieve `reference_experiment`, inspect the site with `inspect_atlas_packs`, and propose explicit values before calling `run_calcite_experiment`. The tool takes an `experiment` object. Compare each case's process, inventory residual and input provenance. Save the same request for manual replay in the app or CLI. [Experiment fields and examples](Scenario-Experiments)
+For AI-assisted modelling, ask the harness to retrieve `reference_experiment`, inspect the site with `inspect_atlas_packs`, and propose explicit values before calling `run_calcite_experiment`. The tool takes an `experiment` object. Compare each case's process, inventory residual and input provenance. Save the same request for manual replay in the app or CLI. [Experiment fields and examples](Scenario-Experiments.md)
 
-For a metamorphic path, pass the object from `reference_metamorphic_path` as `experiment` to `run_metamorphic_path`. Keep the same formation and sample when testing a new burial rate or geotherm. For another site, identify an exact polygon and record its source with the measured mineral mode. [Metamorphic path fields](Scenario-Experiments#formation-bound-metamorphic-path)
+For a metamorphic path, pass the object from `reference_metamorphic_path` as `experiment` to `run_metamorphic_path`. Keep the same formation and sample when testing a new burial rate or geotherm. For another site, identify an exact polygon and record its source with the measured mineral mode. [Metamorphic path fields](Scenario-Experiments.md#formation-bound-metamorphic-path)
 
-Use `reference_whole_rock_path` and `run_whole_rock_path` to compare Glen Roy assemblages across burial or temperature histories. The reference identifies one measured bulk and its calculation grid. Each result indicates its supporting equilibrium points and any ambiguous boundary frames. [Whole-rock path](Scenario-Experiments#glen-roy-whole-rock-assemblages)
+Use `reference_whole_rock_path` and `run_whole_rock_path` to compare Glen Roy assemblages across burial or temperature histories. The reference identifies one measured bulk and its calculation grid. Each result indicates its supporting equilibrium points and any ambiguous boundary frames. [Whole-rock path](Scenario-Experiments.md#glen-roy-whole-rock-assemblages)
 
-Call `reference_metapelite_path` for an editable request and pass it as `experiment` to `run_metapelite_path`. Supply the original assay citation and water and iron provenance. Save the result's embedded `request` to replay the calculation in the app or CLI. [Imported-assay workflow](Scenario-Experiments#calculate-equilibrium-for-your-own-whole-rock-assay)
+Call `reference_metapelite_path` for an editable request and pass it as `experiment` to `run_metapelite_path`. Supply the original assay citation and water and iron provenance. Save the result's embedded `request` to replay the calculation in the app or CLI. [Imported-assay workflow](Scenario-Experiments.md#calculate-equilibrium-for-your-own-whole-rock-assay)
 
 ## Codex and Claude Code
 
@@ -77,7 +77,7 @@ For OpenCode v2, add a local entry under `mcp.servers` in its configuration.
     "servers": {
       "palikoi": {
         "type": "local",
-        "command": ["/absolute/path/to/mantlume", "mcp"],
+        "command": ["/absolute/path/to/palikoi", "mcp"],
         "protocol": "legacy"
       }
     }
@@ -91,6 +91,6 @@ Inference credentials, quotas and billing follow the provider selected in OpenCo
 
 An Antigravity client with stdio MCP support can start the same process using its MCP configuration. The generic MCP client entry supplies the executable as `command` and `["mcp"]` as `args`. A `dsh` client can use the same interface if it supports local stdio MCP. This alpha verifies the protocol round trip directly. Individual client versions and dsh integration remain to be verified. [Antigravity MCP](https://antigravity.google/docs/mcp)
 
-For scripts and harnesses without MCP, run `palikoi sources`, `palikoi samples FILE.csv` or `palikoi simulate --input INPUT.json --output RESULT.json`. The CLI is also the path for saving project files from an automation step. [Output reference](Exports)
+For scripts and harnesses without MCP, run `palikoi sources`, `palikoi samples FILE.csv` or `palikoi simulate --input INPUT.json --output RESULT.json`. The CLI is also the path for saving project files from an automation step. [Output reference](Exports.md)
 
-Call `reference_metabasite_path` for the Acebuches example. Pass `{"bulk_reference":"eastern-himalaya-16lzwx2"}` to select the independent capsule series. Submit the returned request as the `experiment` argument to `run_metabasite_path`. [Capsule benchmark and modeled limits](Metabasite#independent-16lzwx2-garnet-amphibolite-benchmark)
+Call `reference_metabasite_path` for the Acebuches example. Pass `{"bulk_reference":"eastern-himalaya-16lzwx2"}` to select the independent capsule series. Submit the returned request as the `experiment` argument to `run_metabasite_path`. [Capsule benchmark and modeled limits](Metabasite.md#independent-16lzwx2-garnet-amphibolite-benchmark)

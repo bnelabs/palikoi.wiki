@@ -7,7 +7,7 @@ Download the application and the packs for the areas you work on. The app and ea
 3. Choose **Offline layers** to enable geological units, contacts, faults or other overlays. The map shows the active source layers as you zoom. Click a coordinate and open **Offline source records** to see the original attributes and their source metadata.
 4. Reopen Palikoi with the packs in the same folders. The app saves their locations in a small settings file. An imported pack opens entirely from local files.
 
-The development build calls this control **Data sources**. **Browse atlas packs** shows the publisher, scale, coverage, and download page when available. Select an extracted pack from the chosen entry to verify its identity and focus the map. **Add local pack** accepts a valid Palikoi pack folder or manifest. **Manage layers** toggles or detaches installed layers. **Browse public databases** lists record levels, available metadata and acquisition links. **Import a dated sample table** creates a new local pack from a cited CSV or TSV. [Dated sample format and literature sources](Literature-Sources)
+The development build calls this control **Data sources**. **Browse atlas packs** shows the publisher, scale, coverage, and download page when available. Select an extracted pack from the chosen entry to verify its identity and focus the map. **Add local pack** accepts a valid Palikoi pack folder or manifest. **Manage layers** toggles or detaches installed layers. **Browse public databases** lists record levels, available metadata and acquisition links. **Import a dated sample table** creates a new local pack from a cited CSV or TSV. [Dated sample format and literature sources](Literature-Sources.md)
 
 The interface uses display colors chosen by Palikoi. At world zoom it simplifies the drawing to keep navigation responsive. The inspector uses the retained source-resolution geometry, including polygon holes and multipart features. Where several mapped units overlap, the detailed record retains the matches. Nearby contact and point matches are approximate angular distances within 0.08°. They describe proximity to source geometry.
 
@@ -15,7 +15,7 @@ The interface uses display colors chosen by Palikoi. At world zoom it simplifies
 
 | Pack | Scientific content |
 | --- | --- |
-| **Earth · EarthByte global plate model** | Pinned EarthByte 3.0 finite rotations and 411 topology slices in an optimized mantle reference frame. Boundaries and deformation networks retain their source identifiers and adjacency. [Prepare the pack and verify it](Plate-Reconstruction) |
+| **Earth · EarthByte global plate model** | Pinned EarthByte 3.0 finite rotations and 411 topology slices in an optimized mantle reference frame. Boundaries and deformation networks retain their source identifiers and adjacency. [Prepare the pack and verify it](Plate-Reconstruction.md) |
 | **Earth · GSC Open File 5529** | 17 layers at about 1:20 million to 1:35 million. Includes 13,920 worldwide bedrock-domain polygons, 1,099 primary fault features, age/rock, felsic, mafic and Precambrian maps, classified faults, coastlines and separate Antarctic polar layers. The bedrock records join the published unit names, ages, rock types, settings and reference IDs by `RUNO`. Fault attributes join by `FTNO`. |
 | **Earth · Australia survey units** | Geoscience Australia’s 1:1 million national compilation. Contains 242,703 original unit records (242,702 with polygon geometry), 12,812 linear geological units and 6,310 framework polygons. The unit layers preserve the mapped name, stratigraphic ID, original fields and associated stratigraphy, lithology and geological event records. |
 | **Earth · Australia survey structures** | 559,983 mapped contacts, 103,952 faults and shear-displacement features, and 17,854 supporting lines. Install alongside the units when you need contacts and structure. |
@@ -25,7 +25,7 @@ The interface uses display colors chosen by Palikoi. At world zoom it simplifies
 | **Earth · Switzerland swisstopo** | Optional GeoMaps 500 pack with 23,216 surface-geology polygons and 12,739 tectonic discontinuities. It preserves publisher rock, tectonic and German age fields at 1:500,000. [Prepare the pack](#switzerland-national-geology) |
 | **Earth · Türkiye, North Lake Van** | Optional regional observation pack with 45 WGS84 specimen locations and measured K–Ar groundmass ages. It retains the reported 2σ age uncertainties and original paper references. [Prepare the pack](#north-lake-van-dated-specimens) |
 | **Earth · Hawaiʻi USGS** | The original statewide Open-File Report 2007–1089 GIS for the eight principal Hawaiian islands, mostly mapped at 1:100,000. It contains 9,862 unit polygons with named volcanic and sedimentary units, ages and source references, plus mapped faults, dykes and ash traces. |
-| **Earth · Ontario Grenville** | 409 CGMC polygons from the 2011 Ontario Geological Survey map at 1:250,000, with 75,205 vertices, retained source identifiers and eight georeferenced Whetstone Lake whole-rock assay records. [Offline project](Projects) |
+| **Earth · Ontario Grenville** | 409 CGMC polygons from the 2011 Ontario Geological Survey map at 1:250,000, with 75,205 vertices, retained source identifiers and eight georeferenced Whetstone Lake whole-rock assay records. [Offline project](Projects.md) |
 | **Earth · New Jersey shallow shelf** | Three Expedition 313 boreholes with 612 measured core runs and 87 interpreted boundary records. The six cited source tables are bundled. [Add and inspect boreholes](#subsurface-sections) |
 | **Earth · NOAA ETOPO2v2c** | Global 10,800 × 5,400 numerical land elevation and seafloor depth at 2 arcminutes, in metres relative to the source sea-level reference. Underlying survey resolution varies, particularly in the Arctic. |
 | **Moon · USGS Unified Geologic Map v2** | Seven layers from the 1:5 million GIS, including 12,247 source unit polygons, 32,625 geological contacts, 3,800 mapped linear features, unit-label points, map boundary and equatorial and polar masks. |
@@ -35,9 +35,9 @@ The interface uses display colors chosen by Palikoi. At world zoom it simplifies
 | **Moon · Apollo 15 Hadley–Apennine** | 176 USGS I-723 polygons at 1:50,000, a 5 m LROC height grid and two Station 9A assays. |
 | **Mars · Gale and Bradbury** | Nine georeferenced contours from a published Gale geomorphic map, a native 1 m height window and three Curiosity APXS observations. |
 
-On Earth, the global compilation includes some names alongside generalized rock domains. For survey-scale inspection, enable the regional bedrock layer for the area. Its footprint reflects its publisher's coverage and may end at a coastline or jurisdiction boundary. Coordinate lookup can return an empty set beyond that footprint. [Coverage goals](Coverage-Goals)
+On Earth, the global compilation includes some names alongside generalized rock domains. For survey-scale inspection, enable the regional bedrock layer for the area. Its footprint reflects its publisher's coverage and may end at a coastline or jurisdiction boundary. Coordinate lookup can return an empty set beyond that footprint. [Coverage goals](Coverage-Goals.md)
 
-A regional north-up elevation grid can declare outer pixel edges as `bounds_east_degrees` in `[west, south, east, north]` order. The pack stores original cell ordering and missing values. Distances between pixels may vary with latitude as recorded by the source projection. The native display uses regional height where a cell has data and the active coarser coverage elsewhere. [Regional grid products, scales and limits](Planetary-Projects)
+A regional north-up elevation grid can declare outer pixel edges as `bounds_east_degrees` in `[west, south, east, north]` order. The pack stores original cell ordering and missing values. Distances between pixels may vary with latitude as recorded by the source projection. The native display uses regional height where a cell has data and the active coarser coverage elsewhere. [Regional grid products, scales and limits](Planetary-Projects.md)
 
 ## Command line and MCP
 
@@ -53,7 +53,7 @@ palikoi atlas list
 
 `verify` checks the manifest, reads every layer and reports provenance, feature counts and how many records carry geometry. `--preset` also checks the pack's ID and body against the chosen catalog entry. `inspect` returns the available source records for a latitude and east longitude in degrees. `feature` retrieves a record by layer and original feature ID, including source rows that carry attributes without geometry. Use `PALIKOI_ATLAS_PACKS` with a colon-separated set of pack paths to override the saved atlas configuration in both the app and local MCP server. In the development build, an empty value selects zero packs. The server's `list_atlas_packs` and `inspect_atlas_packs` tools read those registered files. `list_atlas_catalog` describes the curated packages independently of what is installed.
 
-An Earth plate model pack has a dedicated manifest section for the reference frame, source inputs, pole rotations, routing intervals and topology slices. `verify` checks each topology slice. The native atlas opens slices as selected. `atlas reconstruct` accepts fractional ages for points and `atlas plate-topology` reads a whole-Ma slice. [Formats and model inputs](Plate-Reconstruction)
+An Earth plate model pack has a dedicated manifest section for the reference frame, source inputs, pole rotations, routing intervals and topology slices. `verify` checks each topology slice. The native atlas opens slices as selected. `atlas reconstruct` accepts fractional ages for points and `atlas plate-topology` reads a whole-Ma slice. [Formats and model inputs](Plate-Reconstruction.md)
 
 ## Terrain sections
 
@@ -63,7 +63,7 @@ In the development build, choose **Data sources → Terrain section** and select
 palikoi atlas profile /path/to/moon-apollo15-hadley lroc-apollo15-dtm 26.13048 3.56367 26.13048 3.65000 161 apollo-15-profile.csv
 ```
 
-Each `mantlume-terrain-profile-csv/1` row gives the source pack and layer, their manifest and layer SHA-256 digests, native scale, vertical datum, sample coordinates and distance in metres. Positions are equally spaced along the shorter great-circle arc, including both endpoints. Horizontal distances use a sphere with the NASA volumetric mean radius of the selected body. The altitude is the value of the containing native cell. `grid_row` increases southward and `grid_column` increases eastward, both from zero. An `observed` row has a value. A `no-data` row keeps the missing source cell's indices and leaves elevation empty. An `outside-grid` row leaves the indices and elevation empty. The section draws a gap for each missing run. [Planetary reference radii](https://nssdc.gsfc.nasa.gov/planetary/factsheet/) · [Regional terrain provenance](Planetary-Projects)
+Each `mantlume-terrain-profile-csv/1` row gives the source pack and layer, their manifest and layer SHA-256 digests, native scale, vertical datum, sample coordinates and distance in metres. Positions are equally spaced along the shorter great-circle arc, including both endpoints. Horizontal distances use a sphere with the NASA volumetric mean radius of the selected body. The altitude is the value of the containing native cell. `grid_row` increases southward and `grid_column` increases eastward, both from zero. An `observed` row has a value. A `no-data` row keeps the missing source cell's indices and leaves elevation empty. An `outside-grid` row leaves the indices and elevation empty. The section draws a gap for each missing run. [Planetary reference radii](https://nssdc.gsfc.nasa.gov/planetary/factsheet/) · [Regional terrain provenance](Planetary-Projects.md)
 
 The Whetstone Lake burial history is a simulated parcel path. A geographic subsurface section there still needs independently located depth observations and geometry.
 
@@ -87,7 +87,7 @@ Imported BGS borehole index points are also selectable in **Subsurface section**
 
 A version-one manifest records the body, pack version, geographic east-positive coordinates and per-layer identity, provenance, coverage, license and scale. It stores native coordinate-system definitions with each reprojected layer. Vector files use little-endian double-precision angular positions, grouped parts, source feature IDs and JSON attribute records. Global numerical grids preserve signed samples, declared datums, units and sampling intervals. Queries return the source cell that contains the coordinate. Global NASA grids were shifted to the pack's west-to-east longitude order.
 
-Content-pinned projects record the SHA-256 of the exact manifest bytes and every declared layer file. Moving the extracted folder preserves its identity and digests. Publish a new pack version when its distributed contents change. [Project editions and migration](Projects#reopen-and-verify)
+Content-pinned projects record the SHA-256 of the exact manifest bytes and every declared layer file. Moving the extracted folder preserves its identity and digests. Publish a new pack version when its distributed contents change. [Project editions and migration](Projects.md#reopen-and-verify)
 
 Imported disciplinary layers can declare `publisher_response` with the adjacent original `publisher-response.json` or `publisher-response.csv`, its SHA-256, and the request or file URL. Pack opening checks the original's digest. JSON field names and geometry IDs stay linked to their provider records. The same feature can be reopened by numeric ID through the CLI and MCP.
 
@@ -123,7 +123,7 @@ palikoi atlas inspect /tmp/earth-switzerland-swisstopo-500k 46.9480 7.4474
 
 The Buchan pack joins published specimen IDs from Table S1 to the XRF measurements in Table S3 and the monazite analyses in Table S13. It offers separate layers for ²⁰⁶Pb/²³⁸U, ²⁰⁷Pb/²³⁵U and ²⁰⁷Pb/²⁰⁶Pb dates. The latter two are opt-in. Each retains all reported ratios and 2σ errors, discordance, grain ID, source worksheet row, and specimen and mineral context. The timescale shows a grain's apparent date. Interpret regional ages using the authors' concordia regressions. [Article](https://doi.org/10.1144/jgs2021-040) · [Versioned CC BY 4.0 supplement](https://doi.org/10.6084/m9.figshare.16515396.v1)
 
-Retrieve the published spreadsheet and the British National Grid transformation grid. The preparation tool verifies both SHA-256 digests and uses the existing GIS preparation environment plus openpyxl. The recorded ETRS89 positions use the centers of the reported 100 m source grid cells. After building, open the extracted folder under **Data sources → Browse atlas packs → Scotland · Buchan metamorphic specimens**. [Spreadsheet download](https://ndownloader.figshare.com/files/30547827) · [OSTN15 grid](https://cdn.proj.org/uk_os_OSTN15_NTv2_OSGBtoETRS.tif) · [Field validation](Buchan-Transect)
+Retrieve the published spreadsheet and the British National Grid transformation grid. The preparation tool verifies both SHA-256 digests and uses the existing GIS preparation environment plus openpyxl. The recorded ETRS89 positions use the centers of the reported 100 m source grid cells. After building, open the extracted folder under **Data sources → Browse atlas packs → Scotland · Buchan metamorphic specimens**. [Spreadsheet download](https://ndownloader.figshare.com/files/30547827) · [OSTN15 grid](https://cdn.proj.org/uk_os_OSTN15_NTv2_OSGBtoETRS.tif) · [Field validation](Buchan-Transect.md)
 
 ```sh
 python3 -B tools/prepare_buchan_atlas.py TABLES.xlsx uk_os_OSTN15_NTv2_OSGBtoETRS.tif /tmp/earth-uk-buchan-observations
@@ -135,12 +135,12 @@ palikoi atlas feature /tmp/earth-uk-buchan-observations whole-rock 23
 
 The local preparation recipe extracts the numerical observations from the corrected 2010 publication by Lebedev, Sharkov, Keskin and Oyan. Its table on pages 1550–1551 provides reported WGS84 locations, sample IDs, ages and 2σ uncertainty for 45 specimens with ages from 0.29 to 14.9 Ma. The pack includes the published potassium and radiogenic argon amounts with their 1σ uncertainties. The paper reports the reference frame and leaves positional accuracy unspecified. The article and figures remain under their publishers' and authors' rights. [Original study](https://doi.org/10.1134/S1028334X1008009X) · [Corrected publisher PDF](https://link.springer.com/content/pdf/10.1134%2FS1028334X10110309.pdf)
 
-Prepare the pack locally with PyMuPDF and the GIS preparation environment. The extractor checks the corrected publisher PDF's SHA-256 before reading. In Palikoi, choose **Data sources → Browse atlas packs → Türkiye · North Lake Van** and open the prepared folder. Select a map point or use **Dated specimens** to find a record by age. The inspector supplies the source measurement and **Offline source records** opens the full attributed record. [Timeline and uncertainty](Geological-Timescale#compare-a-measured-age-with-the-chart)
+Prepare the pack locally with PyMuPDF and the GIS preparation environment. The extractor checks the corrected publisher PDF's SHA-256 before reading. In Palikoi, choose **Data sources → Browse atlas packs → Türkiye · North Lake Van** and open the prepared folder. Select a map point or use **Dated specimens** to find a record by age. The inspector supplies the source measurement and **Offline source records** opens the full attributed record. [Timeline and uncertainty](Geological-Timescale.md#compare-a-measured-age-with-the-chart)
 
 ```sh
-mkdir -p /tmp/mantlume-lake-van-source
-python3 tools/prepare_lake_van_ages.py /path/to/corrected.pdf /tmp/mantlume-lake-van-source/lake-van-ages.geojson
-python3 tools/prepare_atlas.py /tmp/mantlume-lake-van-source /tmp/earth-turkiye-lake-van-ages tools/recipes/turkiye-lake-van-ages.json
+mkdir -p /tmp/palikoi-lake-van-source
+python3 tools/prepare_lake_van_ages.py /path/to/corrected.pdf /tmp/palikoi-lake-van-source/lake-van-ages.geojson
+python3 tools/prepare_atlas.py /tmp/palikoi-lake-van-source /tmp/earth-turkiye-lake-van-ages tools/recipes/turkiye-lake-van-ages.json
 palikoi atlas verify /tmp/earth-turkiye-lake-van-ages --preset earth-turkiye-lake-van-ages
 palikoi atlas feature /tmp/earth-turkiye-lake-van-ages volcanic-groundmass-ages 8112
 ```

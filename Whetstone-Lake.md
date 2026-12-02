@@ -25,20 +25,20 @@ The `v0.2.0-alpha.6` solver completed both five-point replays with zero search-l
 | Rutile | No | 0.31 | 0.003 |
 | Free H₂O | Model input assumption | 2.70 | 2.05 |
 
-The phase and mass predictions come from `metapelite-gibbs-minimization/v1`, using its MAGEMin 2.1.0 calibration. The authors used Theriak-Domino with some different activity–composition models, including their Fe–Ti phase models. Their locally reconstructed bulk shares data with the thin-section comparison. [Palikoi numerical method](Methods#user-supplied-whole-rock-equilibrium)
+The phase and mass predictions come from `metapelite-gibbs-minimization/v1`, using its MAGEMin 2.1.0 calibration. The authors used Theriak-Domino with some different activity–composition models, including their Fe–Ti phase models. Their locally reconstructed bulk shares data with the thin-section comparison. [Palikoi numerical method](Methods.md#user-supplied-whole-rock-equilibrium)
 
 ## Eight-specimen replay
 
 The fixture records final-paper Table 2 XRF and MADE bulks for all eight specimens. It also records the garnet-fractionated FRAC bulks for G6 and M4. The dissertation's Appendix B supplies the specimen and laboratory IDs, raw XRF and titration wt%, georeferencing, point-count and elemental-map modes, and published microprobe summary values. The journal supplementary ZIP was listed by Oxford Academic and its download page returned HTTP 403 during preparation. The accessible dissertation material includes the analytical tables and Appendix B.8's earlier phase diagrams. The replay takes its dry bulk inputs and ferric fractions from the final article, and its reference P–T coordinates from Fig. 12. The plotted coordinates outside G2 are approximate. [Fixture](https://github.com/bnelabs/palikoi/blob/main/tests/fixtures/whetstone-lake-egad071.json) · [Final paper](https://doi.org/10.1093/petrology/egad071) · [Dissertation and Appendix B](https://hdl.handle.net/1880/114190)
 
 ```sh
-build_dir=$(mktemp -d "${TMPDIR:-/tmp}/mantlume-field-build.XXXXXX")
-report_dir=$(mktemp -d "${TMPDIR:-/tmp}/mantlume-field-report.XXXXXX")
+build_dir=$(mktemp -d "${TMPDIR:-/tmp}/palikoi-field-build.XXXXXX")
+report_dir=$(mktemp -d "${TMPDIR:-/tmp}/palikoi-field-report.XXXXXX")
 CARGO_TARGET_DIR="$build_dir" cargo build --release --locked --offline
 python3 tools/validate_whetstone_lake.py "$build_dir/release/palikoi" "$report_dir"
 ```
 
-The report includes each source analysis and uncertainty where tabulated, comparisons by phase and bulk, and exact replay inputs and solver outputs. It uses 0.10 wt% of modeled wet bulk for phase presence. Fluid and melt are recorded with the outputs. The mode distance is half the sum of the absolute differences in solid volume percentage points. Mineral-chemistry comparisons renormalize each reported population and the modeled phase on their shared measured dry oxide basis. All iron in that comparison is expressed as FeO equivalent. Separate garnet zones, feldspar populations and oxide populations retain their reported analytical provenance. [Volume and mass basis](Methods#user-supplied-whole-rock-equilibrium)
+The report includes each source analysis and uncertainty where tabulated, comparisons by phase and bulk, and exact replay inputs and solver outputs. It uses 0.10 wt% of modeled wet bulk for phase presence. Fluid and melt are recorded with the outputs. The mode distance is half the sum of the absolute differences in solid volume percentage points. Mineral-chemistry comparisons renormalize each reported population and the modeled phase on their shared measured dry oxide basis. All iron in that comparison is expressed as FeO equivalent. Separate garnet zones, feldspar populations and oxide populations retain their reported analytical provenance. [Volume and mass basis](Methods.md#user-supplied-whole-rock-equilibrium)
 
 All 18 bulk runs retained free water at their comparison points and had zero search-limit flags across the replay. The two bulk types gave four exact solid assemblage matches across 16 runs. The MADE bulks lowered the mode distance in all eight specimens, from a median of 19.92 percentage points for XRF to 6.48 for MADE. The local chemistry and modal observations share the same thin-section data. Mineral-chemistry residuals remain in both kinds of run. The published Theriak-Domino quality factors use cations per formula unit and the authors' own uncertainty rules. [Study methods and results](https://doi.org/10.1093/petrology/egad071)
 

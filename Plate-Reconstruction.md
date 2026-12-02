@@ -11,7 +11,7 @@ The source is the EarthByte global plate model associated with Zahirovic et al. 
 | `CombinedRotations.rot` | Read enabled samples through PyGPlates 1.0.0. Keep the moving and fixed plate IDs, age in Ma, the Euler pole and signed rotation angle in degrees. |
 | `Feature_Geometries.gpml`, `Plate_Boundaries.gpml`, active and inactive deforming networks | Resolve a topology at each whole Ma in PyGPlates. Store the closed boundaries and deformation-network polygons, all rings, shared boundary segments, source feature IDs and types, plate IDs, and left-side and orientation flags for adjacency. |
 | Published present-day static polygons | Independently select the plates for the four verification coordinates. CLI and MCP requests use an explicit plate ID. |
-| ICS 2026/06 time chart | Supplies the geologic period and stage labels at the chosen frame. [Chart integration](Geological-Timescale) |
+| ICS 2026/06 time chart | Supplies the geologic period and stage labels at the chosen frame. [Chart integration](Geological-Timescale.md) |
 
 Palikoi applies native spherical quaternion interpolation between finite poles and composes the resulting rotations along the moving-to-fixed plate chain. For nearly coincident pole rotations it reproduces the younger-pole behavior measured in PyGPlates 1.0.0. Preparation records which sequence matches the reference tree at each of 485 age cuts and in the open intervals between them. The cuts include plate handoffs and competing pole intervals. Output includes the chain, source sequence numbers, the enclosing pole ages and the original point fields. A missing path is returned as `no_rotation_path`. The Rust runtime uses the prepared files offline. [PyGPlates finite rotation reference](https://www.gplates.org/docs/pygplates/generated/pygplates.FiniteRotation.html)
 
@@ -26,7 +26,7 @@ python3 -B tools/prepare_plate_reconstruction.py /path/to/PlateMotionModel_and_G
 palikoi atlas verify /tmp/earth-zahirovic-2022 --preset earth-zahirovic-2022
 palikoi atlas reconstruct /tmp/earth-zahirovic-2022 examples/plate-reconstruction-points.json
 palikoi atlas plate-topology /tmp/earth-zahirovic-2022 120 --geometry
-python3 -B tools/validate_plate_reconstruction.py /path/to/mantlume /path/to/PlateMotionModel_and_GeometryFiles.zip /tmp/earth-zahirovic-2022 /tmp/plate-validation.json
+python3 -B tools/validate_plate_reconstruction.py /path/to/palikoi /path/to/PlateMotionModel_and_GeometryFiles.zip /tmp/earth-zahirovic-2022 /tmp/plate-validation.json
 ```
 
 The verification queries PyGPlates directly over source knots, near handoffs and at fractional ages. It matched **42,340 reconstructed coordinates**, including **40,880 non-anchor plate chains**, and agreed on **1,460 requests without a connected path**. The largest coordinate difference in the macOS ARM64 run was **0.000155 m** on a 6,371,008.8 m reference sphere. This comparison quantifies numerical agreement for the pinned model.

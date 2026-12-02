@@ -2,7 +2,7 @@
 
 Open a saved project and choose **Research paper…**. Enter a study radius from 0.1 to 500 km, with 25 km as the default. **Open manuscript editor** opens the editable draft. **Save evidence JSON** is available in the dependency-free core.
 
-The draft includes the research question, study area, methods, inputs and units, equations, results, interpretation limits, and a reproducibility statement. Its evidence includes the saved assay, mapped unit and terrain record, where provided. The search uses same-body installed packs. It gathers point observations within the radius on the body's reference sphere and checks the site against other map and grid layers. The supplement preserves source records, pack versions, coordinate and vertical references, layer digests, and the count of records found per layer. Detailed nearby point rows have a shared 4 MB budget. The manuscript reports retained row counts alongside matches. [Replay and pinning](Projects#reopen-and-verify) · [Atlas data and source terms](Release-Data)
+The draft includes the research question, study area, methods, inputs and units, equations, results, interpretation limits, and a reproducibility statement. Its evidence includes the saved assay, mapped unit and terrain record, where provided. The search uses same-body installed packs. It gathers point observations within the radius on the body's reference sphere and checks the site against other map and grid layers. The supplement preserves source records, pack versions, coordinate and vertical references, layer digests, and the count of records found per layer. Detailed nearby point rows have a shared 4 MB budget. The manuscript reports retained row counts alongside matches. [Replay and pinning](Projects.md#reopen-and-verify) · [Atlas data and source terms](Release-Data.md)
 
 ## Edit and export
 
@@ -26,9 +26,9 @@ Register the required atlas packs before requesting evidence. The core replays t
 
 ```sh
 palikoi project export-paper PROJECT.json EVIDENCE.json --radius-km 25
-mantlume-paper template EVIDENCE.json > EDITOR-TEMPLATE.json
-mantlume-paper EVIDENCE.json NEW_PAPER_FOLDER --format both --author "Author Name" --question "Research question"
-mantlume-paper EVIDENCE.json ANOTHER_PAPER_FOLDER --format pdf --manuscript manuscript.json
+palikoi-paper template EVIDENCE.json > EDITOR-TEMPLATE.json
+palikoi-paper EVIDENCE.json NEW_PAPER_FOLDER --format both --author "Author Name" --question "Research question"
+palikoi-paper EVIDENCE.json ANOTHER_PAPER_FOLDER --format pdf --manuscript manuscript.json
 ```
 
 The template response contains a `manuscript` object and a list of available model and evidence blocks. Pass the edited `manuscript` object as a standalone JSON file. The bundle stores it as `manuscript.json`. A relative attachment path resolves against the layout's folder. Preserve the project, its installed pack editions and source terms with the export.
@@ -38,16 +38,16 @@ The template response contains a `manuscript` object and a list of available mod
 The companion saves the manuscript's evidence summary and citations in `ai-prompt.txt`. An opt-in request can send that prompt to an existing loopback API and save a separate `ai-draft.txt` for author review. The manifest records the prompt digest, endpoint, model and request outcome. Replay and document rendering work offline. [CraftLibs AI interface](https://github.com/storytold/craft-libs/tree/58cc5b81edbfaaea017e72936f219cb3be603657/crates/ai)
 
 ```sh
-mantlume-paper EVIDENCE.json NEW_PAPER_FOLDER --ai-endpoint http://127.0.0.1:11434/v1 --model YOUR_MODEL_ID
+palikoi-paper EVIDENCE.json NEW_PAPER_FOLDER --ai-endpoint http://127.0.0.1:11434/v1 --model YOUR_MODEL_ID
 ```
 
 ## Build and verify
 
-The optional companion has its own Cargo manifest. It uses the pinned CraftLibs toolkits for document structure, Word, PDF, LaTeX, equation conversion, PNG, SVG, GIF and atomic filesystem operations. It also reads selected Excel worksheet rows with cell-level provenance. The macOS package contains a native editor and the two executables. [Workbook extraction](Exports#read-excel-evidence-with-craftlibs) · [Pinned CraftLibs source](https://github.com/storytold/craft-libs/tree/58cc5b81edbfaaea017e72936f219cb3be603657) · [Packaging](https://github.com/bnelabs/palikoi/blob/main/tools/package_macos.sh)
+The optional companion has its own Cargo manifest. It uses the pinned CraftLibs toolkits for document structure, Word, PDF, LaTeX, equation conversion, PNG, SVG, GIF and atomic filesystem operations. It also reads selected Excel worksheet rows with cell-level provenance. The macOS package contains a native editor and the two executables. [Workbook extraction](Exports.md#read-excel-evidence-with-craftlibs) · [Pinned CraftLibs source](https://github.com/storytold/craft-libs/tree/58cc5b81edbfaaea017e72936f219cb3be603657) · [Packaging](../../tools/package_macos.sh)
 
 ```sh
 CARGO_TARGET_DIR="$(mktemp -d)" cargo build --locked --release --manifest-path tools/palikoi-paper/Cargo.toml
-bash tools/package_macos.sh /path/to/mantlume /path/to/Palikoi.app /path/to/mantlume-paper /path/to/craft-libs
+bash tools/package_macos.sh /path/to/palikoi /path/to/Palikoi.app /path/to/palikoi-paper /path/to/craft-libs
 ```
 
 With the published projects and their packs staged by version, `tools/validate_paper_export.py` checks the five study bundles, evidence pins, manuscript formats, equations, figures and scientific supplements.

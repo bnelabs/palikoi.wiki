@@ -6,7 +6,7 @@ Use **Tab** and **Shift–Tab** to move between controls and **Return** to activ
 
 ## West Buchan
 
-Install both offline West Buchan packs and open the saved Kinnairdy project. Select **Evidence** to inspect the bound 43945 whole-rock assay, survey polygon and contextual records. The 1:625,000 survey provides mapped context. The S93839 thin section and nearby monazite analyses have independent specimen identities. The whole-rock measurement enters the solver. Observed phase presence is reserved for comparison at the thermal peak, using a modeled 0.10 wt% threshold. The source gives no modes for 43945. [West Buchan data and methods](Buchan-Transect)
+Install both offline West Buchan packs and open the saved Kinnairdy project. Select **Evidence** to inspect the bound 43945 whole-rock assay, survey polygon and contextual records. The 1:625,000 survey provides mapped context. The S93839 thin section and nearby monazite analyses have independent specimen identities. The whole-rock measurement enters the solver. Observed phase presence is reserved for comparison at the thermal peak, using a modeled 0.10 wt% threshold. The source gives no modes for 43945. [West Buchan data and methods](Buchan-Transect.md)
 
 In **Assistant**, choose **Preview water sensitivity**, enter the retained water amount and inspect the inputs and citations. **Approve and run** replays the original project and runs a separate scenario. It keeps the original assay, oxidation, burial path, heat model and extraction settings. The 1.5 g per 100 g dry reference reaches 541.79 °C and matches five of the six source phase flags. At 0.75 g per 100 g dry, three phases cross the comparison threshold. Sillimanite remains below it in both. The weight percentage is relative to the modeled wet parcel.
 
@@ -32,20 +32,20 @@ palikoi study replay RECEIPT.json
 palikoi study replay EVIDENCE.json
 ```
 
-Use the value of `plan_sha256` from the reviewed preview. Evidence and receipts use the installed pack editions and full file digests. The matching MCP tools are `read_study_observations`, `preview_study_run`, `execute_study_run`, and `replay_study_run`. [Agent tool contracts](Agent-Integration)
+Use the value of `plan_sha256` from the reviewed preview. Evidence and receipts use the installed pack editions and full file digests. The matching MCP tools are `read_study_observations`, `preview_study_run`, `execute_study_run`, and `replay_study_run`. [Agent tool contracts](Agent-Integration.md)
 
 The optional Palikoi Paper companion exposes **Ask local model**. Enter an explicit loopback endpoint and model ID, then inspect the precise data to share and approve sending it. The context contains the study location, a bounded set of active record summaries, the selected frame and already-calculated peak metrics. The model returns advisory text and citations drawn from the supplied record IDs. An optional water suggestion opens a fresh deterministic preview for approval. The solver, replay and export are available with the companion disconnected.
 
 ## Verification
 
-Stage the pinned BGS and West Buchan packs, PBDB Dorset, BRITROCKS S93839 and IHFC control. Run the same binary on the same inputs through the CLI and all three MCP editions. [Full release controls](Compatibility)
+Stage the pinned BGS and West Buchan packs, PBDB Dorset, BRITROCKS S93839 and IHFC control. Run the same binary on the same inputs through the CLI and all three MCP editions. [Full release controls](Compatibility.md)
 
 ```sh
-python3 -B tools/validate_study_workspace.py /path/to/mantlume /path/to/buchan.json NEW_OUTPUT
+python3 -B tools/validate_study_workspace.py /path/to/palikoi /path/to/buchan.json NEW_OUTPUT
 ```
 
 The IHFC preparation command below requires the existing GIS preparation environment and the optional companion. It verifies the two original v2026.03 source exports, checks selected cell types against the independent text rows and regenerates the three attributed observations. [Source download and data dictionary](https://datapub.gfz-potsdam.de/download/10.5880.FIDGEO.2024.014-VEueRf/)
 
 ```sh
-python3 -B tools/prepare_ihfc_control.py MANTLUME_PAPER IHFC.xlsx IHFC.txt NEW_OUTPUT
+python3 -B tools/prepare_ihfc_control.py PALIKOI_PAPER IHFC.xlsx IHFC.txt NEW_OUTPUT
 ```

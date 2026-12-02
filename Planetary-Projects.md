@@ -12,7 +12,7 @@ palikoi atlas verify OUTPUT_DIR --preset mars-jezero-nili-75k
 palikoi atlas inspect OUTPUT_DIR 18.4447 77.4508
 ```
 
-**Explore planetary imagery → Mars · Jezero · Perseverance** opens a close view in the 25 cm HiRISE orthomosaic. The geology and the image retain their distinct registrations. **Explore planetary imagery** also opens the 50 cm lunar mosaics around Apollo 15 and 17. [Planetary imagery sources](Data#planetary-site-imagery)
+**Explore planetary imagery → Mars · Jezero · Perseverance** opens a close view in the 25 cm HiRISE orthomosaic. The geology and the image retain their distinct registrations. **Explore planetary imagery** also opens the 50 cm lunar mosaics around Apollo 15 and 17. [Planetary imagery sources](Data.md#planetary-site-imagery)
 
 ## Offline Apollo and Curiosity workflows
 
@@ -29,7 +29,7 @@ The pack includes the 176 original polygons in the digital USGS landing-site pla
 
 The quantitative terrain uses all `2984 × 10673` cells in PDS product `NAC_DTM_APOLLO15_2_E260N0036` v1.9. The centers, 5 m native sampling and missing cells are preserved. It is a lunar equirectangular product with a 26° standard parallel and a 180° central meridian. The stored samples use 0.0625 m increments, with up to 0.03125 m of encoding error. The map and topography each have their own coverage. This pack covers the landing site and one camera-derived strip of surrounding terrain. [PDS IMG and label](https://data.lroc.im-ldi.com/lroc/view_rdr_product/NAC_DTM_APOLLO15_2_E260N0036)
 
-The replay uses the measured 15555 bulk and coefficients for clinopyroxene and pigeonite from lunar analogue experiment CHV-E282. The two pyroxene weights are the reported 34.2 and 17.8 relative modes divided by their sum. At a prescribed melt fraction of 0.10, an independent decimal evaluation gives 10.3163470943 ppm Yb in equilibrium batch melt and 12.3860934886 ppm in aggregate fractional melt. Each Yb result agrees within 7 × 10⁻¹⁵ ppm. The model explores what the selected coefficients would do to the measured rock chemistry with prescribed modes, water-independent coefficients and melt fraction. [Lunar experimental data, Tables 2 and 4](https://doi.org/10.1007/s00410-024-02118-z) · [Trace redistribution methods](Methods)
+The replay uses the measured 15555 bulk and coefficients for clinopyroxene and pigeonite from lunar analogue experiment CHV-E282. The two pyroxene weights are the reported 34.2 and 17.8 relative modes divided by their sum. At a prescribed melt fraction of 0.10, an independent decimal evaluation gives 10.3163470943 ppm Yb in equilibrium batch melt and 12.3860934886 ppm in aggregate fractional melt. Each Yb result agrees within 7 × 10⁻¹⁵ ppm. The model explores what the selected coefficients would do to the measured rock chemistry with prescribed modes, water-independent coefficients and melt fraction. [Lunar experimental data, Tables 2 and 4](https://doi.org/10.1007/s00410-024-02118-z) · [Trace redistribution methods](Methods.md)
 
 ## Mars
 
