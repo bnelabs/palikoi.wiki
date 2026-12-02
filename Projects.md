@@ -23,4 +23,6 @@ Reopening compares the current source record and assay to the saved copies, chec
 
 To rebuild the data pack, extract `gpkg/cgmc.gpkg` from Open File 9169 and run `tools/prepare_whetstone_pack.py` in the existing GIS preparation environment with Fiona, NumPy, pyproj, rasterio and Shapely. The tool verifies the GeoPackage SHA-256 and uses the source footprint and the eight Whetstone records in the repository fixture. Mantlume itself opens the resulting files offline without Python. [Source DOI](https://doi.org/10.4095/pf995j5tgu) · [Preparation code](https://github.com/bnelabs/mantlume/blob/main/tools/prepare_whetstone_pack.py)
 
-The packaged G2 project reopened byte for byte in a second Apple Silicon environment running macOS 15.8.2 with network calls denied. [Replay log](https://github.com/bnelabs/mantlume/actions/runs/46834662746) · [Version 0.2.0 assets](https://github.com/bnelabs/mantlume/releases/tag/v0.2.0)
+The packaged G2 project reopened byte for byte on a second Apple Silicon host running macOS 15.8.2 with network calls denied. [Replay log](https://github.com/bnelabs/mantlume/actions/runs/46834662746) · [Version 0.2.0 assets](https://github.com/bnelabs/mantlume/releases/tag/v0.2.0)
+
+Projects may also carry a `terrain` selection pinning the elevation source and its vertical datum. The program samples the native grid cell containing the assay map location. It verifies that value again when the project is reopened. [Apollo 15 and Curiosity projects](https://github.com/bnelabs/mantlume/wiki/Planetary-Projects)

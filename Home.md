@@ -1,6 +1,6 @@
 # Mantlume wiki
 
-Mantlume connects map context, experimental inputs and reproducible simulations in a native Rust workbench. This wiki documents the current alpha and the evidence needed to extend it.
+Mantlume connects map context, experimental inputs and reproducible simulations in a native Rust workbench. This wiki documents the published models and the evidence used to check them.
 
 | Page | Use it to |
 | --- | --- |
@@ -11,6 +11,7 @@ Mantlume connects map context, experimental inputs and reproducible simulations 
 | [Methods](https://github.com/bnelabs/mantlume/wiki/Methods) | Read the reaction equations, model domain and validation results |
 | [Whetstone Lake](https://github.com/bnelabs/mantlume/wiki/Whetstone-Lake) | Compare phase predictions, modes and mineral chemistry for eight specimens |
 | [Offline Projects](https://github.com/bnelabs/mantlume/wiki/Projects) | Bind a measured assay to a survey unit and reopen the same calculation |
+| [Apollo 15 and Curiosity](https://github.com/bnelabs/mantlume/wiki/Planetary-Projects) | Reopen projects with regional maps, native terrain and measured mission chemistry |
 | [Scenario Experiments](https://github.com/bnelabs/mantlume/wiki/Scenario-Experiments) | Compare temperatures and shallow displacement with manual or MCP inputs |
 | [Research Workflows](https://github.com/bnelabs/mantlume/wiki/Research-Workflows) | Design comparative, field and planetary studies |
 | [Agent Integration](https://github.com/bnelabs/mantlume/wiki/Agent-Integration) | Connect the CLI and compatible MCP clients |
