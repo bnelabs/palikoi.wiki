@@ -4,7 +4,7 @@ A project pins a source polygon, a georeferenced laboratory record, and a simula
 
 ## Whetstone Lake
 
-Install the Ontario Grenville pack. Open **Simulation → Compare scenarios → Build a project from a mapped assay**, select a laboratory specimen, and choose a survey polygon that contains its collection location. The measured chemistry supplies the bulk. The app starts with an illustrative pressure–temperature path and shows the retained-water assumption and measured iron basis in the result. Choose **Save offline project** when reviewing the binding. Use **Import** to reopen a saved project. [Whetstone Lake observations](Whetstone-Lake.md) · [Pack and coverage](Atlas-Packs.md)
+Install the Ontario Grenville pack. Open **Simulation → Compare scenarios → Build a project from a mapped assay**, select a laboratory specimen, and choose a survey polygon that contains its collection location. The measured chemistry supplies the bulk. The app starts with an illustrative pressure–temperature path and shows the retained-water assumption and measured iron basis in the result. Choose **Save offline project** when reviewing the binding. Use **Import** to reopen a saved project. [Whetstone Lake observations](Whetstone-Lake) · [Pack and coverage](Atlas-Packs)
 
 ```sh
 export PALIKOI_ATLAS_PACKS=/path/to/earth-ontario-grenville
@@ -19,7 +19,7 @@ G2 is field specimen JFW-26. CGMC feature `67580`, source PID `2011_OGS_FID_0204
 
 ## Coupled Whetstone Lake transect
 
-With the same Ontario Grenville pack installed, import either version 0.5.0 Whetstone project to verify the field reference or the warmer boundary sensitivity. The saved setup adds transect stations, a burial history, overburden, column properties and phase escape rates. Open **Simulation → Compare scenarios → Whetstone Lake burial and extraction** to run the reference setup directly in the native app. [Transect and verification](Coupled-Transect.md) · [Download the saved projects](https://github.com/bnelabs/palikoi/releases/tag/v0.5.0)
+With the same Ontario Grenville pack installed, import either version 0.5.0 Whetstone project to verify the field reference or the warmer boundary sensitivity. The saved setup adds transect stations, a burial history, overburden, column properties and phase escape rates. Open **Simulation → Compare scenarios → Whetstone Lake burial and extraction** to run the reference setup directly in the native app. [Transect and verification](Coupled-Transect) · [Download the saved projects](https://github.com/bnelabs/palikoi/releases/tag/v0.5.0)
 
 ### Export a coupled trajectory
 
@@ -65,7 +65,7 @@ To rebuild the data pack, extract `gpkg/cgmc.gpkg` from Open File 9169 and run `
 
 The packaged G2 project reopened byte for byte on a second Apple Silicon host running macOS 15.8.2 with network calls denied. [Replay log](https://github.com/bnelabs/palikoi/actions/runs/46834662746) · [Version 0.2.0 assets](https://github.com/bnelabs/palikoi/releases/tag/v0.2.0)
 
-Projects may also carry a `terrain` selection pinning the elevation source and its vertical datum. The program samples the native grid cell containing the assay map location. It verifies that value again when the project is reopened. [Apollo 15 and Curiosity projects](Planetary-Projects.md)
+Projects may also carry a `terrain` selection pinning the elevation source and its vertical datum. The program samples the native grid cell containing the assay map location. It verifies that value again when the project is reopened. [Apollo 15 and Curiosity projects](Planetary-Projects)
 
 ### Upgrade an archived metapelite calculation
 
@@ -77,4 +77,4 @@ palikoi project upgrade-model Whetstone-v1.json Whetstone-v2.json > Whetstone-up
 palikoi project open Whetstone-v2.json
 ```
 
-The command requires a new output path. It prints the digests of the original and new project files and compares the computed temperatures, pressures, assemblages, phase amounts and extracted masses. Use the v2 file and the same packs for portable replay. `project migrate` adds pack pinning while retaining the recorded solver. [Cross-platform verification](Compatibility.md#cross-platform-scientific-replay)
+The command requires a new output path. It prints the digests of the original and new project files and compares the computed temperatures, pressures, assemblages, phase amounts and extracted masses. Use the v2 file and the same packs for portable replay. `project migrate` adds pack pinning while retaining the recorded solver. [Cross-platform verification](Compatibility#cross-platform-scientific-replay)

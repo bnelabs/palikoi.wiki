@@ -21,7 +21,7 @@ Pattison and Goldsmith place the western staurolite–andalusite schists at appr
 
 Table S3 reports 9.66 wt% total Fe as Fe₂O₃ and 6.72 wt% separately determined FeO in 43945. Dividing each mass by its molar mass, doubling the total Fe₂O₃ moles to obtain Fe atoms and subtracting the ferrous proportion gives Fe³⁺/ΣFe of 0.22689. Supplementary Document S1 qualifies the precision of the historical ferrous assay. The modeled retained water is an assumed 1.5 g per 100 g dry oxides. The reported 1.76 wt% loss on ignition and 0.14 wt% P₂O₅ remain in the data and outside the modeled bulk. [Table S3](https://doi.org/10.6084/m9.figshare.16515396.v1) · [Assay methods](https://doi.org/10.6084/m9.figshare.16515378.v1)
 
-The prescribed 15.2 Myr scenario starts at 475.2 Ma and 11.2 km. The parcel reaches 14 km at 469.7 Ma, remains there until 467.2 Ma, and reaches 11.1 km by 460 Ma. The 24 km column uses a 925 °C basal boundary chosen to sample the regional pressure–temperature estimate. At each step the thermal column, lithostatic pressure and extraction ledger use the same algorithms as the Whetstone project. Depths, thermal boundary conditions, residence interval and drainage are scenario inputs. [Setup JSON](../../examples/buchan-kinnairdy-coupled-setup.json) · [Model and numerical domain](Coupled-Transect.md#thermal-and-mass-models)
+The prescribed 15.2 Myr scenario starts at 475.2 Ma and 11.2 km. The parcel reaches 14 km at 469.7 Ma, remains there until 467.2 Ma, and reaches 11.1 km by 460 Ma. The 24 km column uses a 925 °C basal boundary chosen to sample the regional pressure–temperature estimate. At each step the thermal column, lithostatic pressure and extraction ledger use the same algorithms as the Whetstone project. Depths, thermal boundary conditions, residence interval and drainage are scenario inputs. [Setup JSON](../../examples/buchan-kinnairdy-coupled-setup.json) · [Model and numerical domain](Coupled-Transect#thermal-and-mass-models)
 
 ## Comparison and sensitivities
 
@@ -38,7 +38,7 @@ The reference has no melt or free-fluid extraction. The water-rich cases exercis
 
 ## Run offline
 
-Install the Buchan observation pack and BGS 625K pack, then choose **Simulation → Compare scenarios → West Buchan · Kinnairdy–Maunderlea transect**. Open a saved project with **Import**. The linked plots use the same age, pressure, temperature and inventory selection, and **Show measured assay on map** returns to 43945. The JSON pins both packs, and the three CSV tables share a step index. [Prepare the Buchan pack](Atlas-Packs.md#buchan-metamorphic-specimens) · [BGS 625K atlas download](https://github.com/bnelabs/palikoi/releases/tag/v0.2.0-alpha.2)
+Install the Buchan observation pack and BGS 625K pack, then choose **Simulation → Compare scenarios → West Buchan · Kinnairdy–Maunderlea transect**. Open a saved project with **Import**. The linked plots use the same age, pressure, temperature and inventory selection, and **Show measured assay on map** returns to 43945. The JSON pins both packs, and the three CSV tables share a step index. [Prepare the Buchan pack](Atlas-Packs#buchan-metamorphic-specimens) · [BGS 625K atlas download](https://github.com/bnelabs/palikoi/releases/tag/v0.2.0-alpha.2)
 
 ```sh
 python3 -B tools/validate_buchan_transect.py PALIKOI BUCHAN_PACK BGS_PACK OUT_DIR

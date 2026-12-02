@@ -2,7 +2,7 @@
 
 Open a saved project and choose **Research paper…**. Enter a study radius from 0.1 to 500 km, with 25 km as the default. **Open manuscript editor** opens the editable draft. **Save evidence JSON** is available in the dependency-free core.
 
-The draft includes the research question, study area, methods, inputs and units, equations, results, interpretation limits, and a reproducibility statement. Its evidence includes the saved assay, mapped unit and terrain record, where provided. The search uses same-body installed packs. It gathers point observations within the radius on the body's reference sphere and checks the site against other map and grid layers. The supplement preserves source records, pack versions, coordinate and vertical references, layer digests, and the count of records found per layer. Detailed nearby point rows have a shared 4 MB budget. The manuscript reports retained row counts alongside matches. [Replay and pinning](Projects.md#reopen-and-verify) · [Atlas data and source terms](Release-Data.md)
+The draft includes the research question, study area, methods, inputs and units, equations, results, interpretation limits, and a reproducibility statement. Its evidence includes the saved assay, mapped unit and terrain record, where provided. The search uses same-body installed packs. It gathers point observations within the radius on the body's reference sphere and checks the site against other map and grid layers. The supplement preserves source records, pack versions, coordinate and vertical references, layer digests, and the count of records found per layer. Detailed nearby point rows have a shared 4 MB budget. The manuscript reports retained row counts alongside matches. [Replay and pinning](Projects#reopen-and-verify) · [Atlas data and source terms](Release-Data)
 
 ## Edit and export
 
@@ -43,7 +43,7 @@ palikoi-paper EVIDENCE.json NEW_PAPER_FOLDER --ai-endpoint http://127.0.0.1:1143
 
 ## Build and verify
 
-The optional companion has its own Cargo manifest. It uses the pinned CraftLibs toolkits for document structure, Word, PDF, LaTeX, equation conversion, PNG, SVG, GIF and atomic filesystem operations. It also reads selected Excel worksheet rows with cell-level provenance. The macOS package contains a native editor and the two executables. [Workbook extraction](Exports.md#read-excel-evidence-with-craftlibs) · [Pinned CraftLibs source](https://github.com/storytold/craft-libs/tree/58cc5b81edbfaaea017e72936f219cb3be603657) · [Packaging](../../tools/package_macos.sh)
+The optional companion has its own Cargo manifest. It uses the pinned CraftLibs toolkits for document structure, Word, PDF, LaTeX, equation conversion, PNG, SVG, GIF and atomic filesystem operations. It also reads selected Excel worksheet rows with cell-level provenance. The macOS package contains a native editor and the two executables. [Workbook extraction](Exports#read-excel-evidence-with-craftlibs) · [Pinned CraftLibs source](https://github.com/storytold/craft-libs/tree/58cc5b81edbfaaea017e72936f219cb3be603657) · [Packaging](../../tools/package_macos.sh)
 
 ```sh
 CARGO_TARGET_DIR="$(mktemp -d)" cargo build --locked --release --manifest-path tools/palikoi-paper/Cargo.toml

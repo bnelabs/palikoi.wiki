@@ -25,7 +25,7 @@ The `v0.2.0-alpha.6` solver completed both five-point replays with zero search-l
 | Rutile | No | 0.31 | 0.003 |
 | Free H₂O | Model input assumption | 2.70 | 2.05 |
 
-The phase and mass predictions come from `metapelite-gibbs-minimization/v1`, using its MAGEMin 2.1.0 calibration. The authors used Theriak-Domino with some different activity–composition models, including their Fe–Ti phase models. Their locally reconstructed bulk shares data with the thin-section comparison. [Palikoi numerical method](Methods.md#user-supplied-whole-rock-equilibrium)
+The phase and mass predictions come from `metapelite-gibbs-minimization/v1`, using its MAGEMin 2.1.0 calibration. The authors used Theriak-Domino with some different activity–composition models, including their Fe–Ti phase models. Their locally reconstructed bulk shares data with the thin-section comparison. [Palikoi numerical method](Methods#user-supplied-whole-rock-equilibrium)
 
 ## Eight-specimen replay
 
@@ -38,7 +38,7 @@ CARGO_TARGET_DIR="$build_dir" cargo build --release --locked --offline
 python3 tools/validate_whetstone_lake.py "$build_dir/release/palikoi" "$report_dir"
 ```
 
-The report includes each source analysis and uncertainty where tabulated, comparisons by phase and bulk, and exact replay inputs and solver outputs. It uses 0.10 wt% of modeled wet bulk for phase presence. Fluid and melt are recorded with the outputs. The mode distance is half the sum of the absolute differences in solid volume percentage points. Mineral-chemistry comparisons renormalize each reported population and the modeled phase on their shared measured dry oxide basis. All iron in that comparison is expressed as FeO equivalent. Separate garnet zones, feldspar populations and oxide populations retain their reported analytical provenance. [Volume and mass basis](Methods.md#user-supplied-whole-rock-equilibrium)
+The report includes each source analysis and uncertainty where tabulated, comparisons by phase and bulk, and exact replay inputs and solver outputs. It uses 0.10 wt% of modeled wet bulk for phase presence. Fluid and melt are recorded with the outputs. The mode distance is half the sum of the absolute differences in solid volume percentage points. Mineral-chemistry comparisons renormalize each reported population and the modeled phase on their shared measured dry oxide basis. All iron in that comparison is expressed as FeO equivalent. Separate garnet zones, feldspar populations and oxide populations retain their reported analytical provenance. [Volume and mass basis](Methods#user-supplied-whole-rock-equilibrium)
 
 All 18 bulk runs retained free water at their comparison points and had zero search-limit flags across the replay. The two bulk types gave four exact solid assemblage matches across 16 runs. The MADE bulks lowered the mode distance in all eight specimens, from a median of 19.92 percentage points for XRF to 6.48 for MADE. The local chemistry and modal observations share the same thin-section data. Mineral-chemistry residuals remain in both kinds of run. The published Theriak-Domino quality factors use cations per formula unit and the authors' own uncertainty rules. [Study methods and results](https://doi.org/10.1093/petrology/egad071)
 
