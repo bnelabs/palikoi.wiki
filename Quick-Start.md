@@ -1,6 +1,6 @@
 # Quick start
 
-Open Mantlume to see Earth. The other bodies appear in the body selector, and each body has its own applicable map layers.
+Open Palikoi to see Earth. The other bodies appear in the body selector, and each body has its own applicable map layers.
 
 1. Drag the globe and scroll or use the zoom controls. A click reads the coordinates and bundled map class at that position. Use **Find a place** for a catalogued name, or **Go to coordinates** for an arbitrary latitude and east longitude.
 2. Enable only the layers needed for your question. On Earth, **Plate motion tracks** animates two GPlates reference locations from 0 to 120 Ma. **Geologic units** lets you inspect mapped units on the Moon and Mars.
@@ -9,13 +9,13 @@ Open Mantlume to see Earth. The other bodies appear in the body selector, and ea
 
 Use **1**, **2**, **3** and **4** to switch workspaces. **F** opens place search, **0** resets the view, and **Space** starts or pauses the current timeline.
 
-To add publisher geology, import an extracted atlas-pack folder or its manifest. Use **Offline layers** to select source layers and click the map for exact source records. [Pack downloads and loading](https://github.com/bnelabs/mantlume/wiki/Atlas-Packs)
+To add publisher geology, import an extracted atlas-pack folder or its manifest. Use **Offline layers** to select source layers and click the map for exact source records. [Pack downloads and loading](https://github.com/bnelabs/palikoi/wiki/Atlas-Packs)
 
-Use **Simulation → Compare scenarios** or press **C** in the Simulation workspace. Edit and run several cases, carry your current calcite water measurements into the comparison, or choose a built-in example. The same requests work in the CLI and through a connected MCP harness. [Scenario experiments](https://github.com/bnelabs/mantlume/wiki/Scenario-Experiments)
+Use **Simulation → Compare scenarios** or press **C** in the Simulation workspace. Edit and run several cases, carry your current calcite water measurements into the comparison, or choose a built-in example. The same requests work in the CLI and through a connected MCP harness. [Scenario experiments](https://github.com/bnelabs/palikoi/wiki/Scenario-Experiments)
 
-Choose **Metamorphic pressure–temperature path** and run the Glen Roy example. Read the numbered path on the diagram and compare the stable phases at each waypoint. **Show site in Atlas** centers the globe on the field locality and attaches the run inputs to that point for the session. [Glen Roy inputs and interpretation](https://github.com/bnelabs/mantlume/wiki/Scenario-Experiments#formation-bound-metamorphic-path)
+Choose **Metamorphic pressure–temperature path** and run the Glen Roy example. Read the numbered path on the diagram and compare the stable phases at each waypoint. **Show site in Atlas** centers the globe on the field locality and attaches the run inputs to that point for the session. [Glen Roy inputs and interpretation](https://github.com/bnelabs/palikoi/wiki/Scenario-Experiments#formation-bound-metamorphic-path)
 
-Open **Simulation → Whole-rock equilibrium** or press **G** in Simulation. The editor starts with the measured Glen Roy mean. Choose **Import assay CSV** for another sample, set the retained H₂O and ferric Fe fraction, and edit the pressure–temperature knots. **Calculate assemblages** gives phase amounts and oxide balances at every sampled point. From the result, open **Phase diagram** to inspect phase fields, path overlay, and water and iron sweeps. [Whole-rock input guide](https://github.com/bnelabs/mantlume/wiki/Scenario-Experiments#calculate-equilibrium-for-your-own-whole-rock-assay)
+Open **Simulation → Whole-rock equilibrium** or press **G** in Simulation. The editor starts with the measured Glen Roy mean. Choose **Import assay CSV** for another sample, set the retained H₂O and ferric Fe fraction, and edit the pressure–temperature knots. **Calculate assemblages** gives phase amounts and oxide balances at every sampled point. From the result, open **Phase diagram** to inspect phase fields, path overlay, and water and iron sweeps. [Whole-rock input guide](https://github.com/bnelabs/palikoi/wiki/Scenario-Experiments#calculate-equilibrium-for-your-own-whole-rock-assay)
 
 ## Bring your own data
 
@@ -30,4 +30,4 @@ Open the selected terrestrial sample in Simulation, then review ionic strength, 
 
 Image import accepts a single PNG, JPEG or TIFF for each body in the session, up to 25 million pixels. The layout must be 2:1, north-up, with edge coordinates of −180° and +180° longitude, +90° at the top and east to the right. Supply an image already projected to that layout. Image colors provide visual context. Keep quantitative grids and original GIS files independently.
 
-Sample and image imports stay in the current session. The app remembers the paths of installed atlas packs. Keep the original samples and images, and export the computed scenario as JSON for replay. [Output formats](https://github.com/bnelabs/mantlume/wiki/Exports)
+Sample and image imports stay in the current session. The app remembers the paths of installed atlas packs. Keep the original samples and images, and export the computed scenario as JSON for replay. [Output formats](https://github.com/bnelabs/palikoi/wiki/Exports)
